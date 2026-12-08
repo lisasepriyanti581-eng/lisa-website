@@ -1,508 +1,709 @@
-<!doctype html>
+\
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Personal Portfolio | Professional Profile</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lisa | Creative Portfolio</title>
 
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+        :root {
+            --pink: #e9a8b8;
+            --pink-light: #fff0f3;
+            --lavender: #eee5fa;
+            --peach: #ffe5d8;
+            --sage: #e2eee6;
+            --dark: #493b55;
+            --text: #665b6d;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff8fa;
+            color: var(--dark);
+        }
+
+        /* NAVBAR */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 15px rgba(80, 50, 80, 0.06);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: #d88da5;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #d88da5;
+        }
+
+        .talk-btn {
+            background: var(--dark);
+            color: white;
+            padding: 13px 23px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* HOME */
+        .home {
+            min-height: 650px;
+            padding: 85px 6%;
+            background: linear-gradient(120deg, #fff0f3, #eee7fa, #fce9df);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+        }
+
+        .home-text {
+            max-width: 650px;
+        }
+
+        .subtitle {
+            color: #c57e99;
+            font-weight: 700;
+            letter-spacing: 4px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .home h1 {
+            font-size: clamp(42px, 6vw, 75px);
+            line-height: 1.2;
+            color: var(--dark);
+        }
+
+        .home h1 span {
+            color: #d88da5;
+        }
+
+        .home h3 {
+            font-size: 23px;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        .home p {
+            color: var(--text);
+            line-height: 2;
+            font-size: 15px;
+            max-width: 600px;
+        }
+
+        .buttons {
+            margin-top: 32px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .primary-btn {
+            background: #d88da5;
+            color: white;
+        }
+
+        .secondary-btn {
+            border: 1px solid #d88da5;
+            color: #bd7892;
+        }
+
+        .home-image {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .home-image img {
+            width: 370px;
+            height: 490px;
+            object-fit: cover;
+            border-radius: 190px 190px 30px 30px;
+            border: 9px solid white;
+            box-shadow: 0 15px 35px rgba(90, 60, 90, 0.15);
+        }
+
+        .profile-label {
+            position: absolute;
+            bottom: 20px;
+            left: -65px;
+            background: white;
+            padding: 17px 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #bdaaba55;
+            font-size: 13px;
+        }
+
+        /* GENERAL SECTION */
+        section:not(.home) {
+            padding: 85px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title span {
+            color: #d88da5;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            margin-top: 10px;
+        }
+
+        .section-title p {
+            color: var(--text);
+            margin-top: 10px;
+        }
+
+        /* ABOUT */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-box {
+            background: var(--lavender);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .about-box .icon {
+            font-size: 65px;
+        }
+
+        .about-text h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            color: var(--text);
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        /* SKILLS */
+        .skills {
+            background: #fff5f5;
+        }
+
+        .skill-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px #d9c3d533;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .skill-card .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* EXPERIENCE */
+        .experience {
+            background: white;
+        }
+
+        .experience-container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .experience-card {
+            background: var(--sage);
+            padding: 27px;
+            margin-bottom: 20px;
+            border-radius: 18px;
+            border-left: 5px solid #91b6a0;
+        }
+
+        .experience-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .experience-card p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* RESEARCH */
+        .research {
+            background: var(--lavender);
+        }
+
+        .research-card {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .research-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .research-card p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: linear-gradient(120deg, #fff0f3, #f0e8fa);
+            text-align: center;
+        }
+
+        .contact-box {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .contact-box p {
+            color: var(--text);
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .contact-box a {
+            display: inline-block;
+            background: #d88da5;
+            color: white;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 23px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+            header {
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .home {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .home-text {
+                margin: auto;
+            }
+
+            .home p {
+                margin: auto;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .home-image img {
+                width: 300px;
+                height: 390px;
+            }
+
+            .profile-label {
+                left: -20px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .logo {
+                font-size: 20px;
+            }
+
+            .talk-btn {
+                padding: 10px 15px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .home {
+                padding: 65px 6%;
+            }
+
+            .home h1 {
+                font-size: 42px;
+            }
+
+            .home h3 {
+                font-size: 18px;
+            }
+
+            .home-image img {
+                width: 250px;
+                height: 340px;
+            }
+
+            .skill-container {
+                grid-template-columns: 1fr;
+            }
+
+            section:not(.home) {
+                padding: 65px 6%;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <!-- NAVBAR -->
-    <header class="navbar">
-        <div class="container nav-content">
+    <header>
+        <div class="logo">Lisa<span>Page</span></div>
 
-            <a href="#home" class="logo">
-                PORTO<span>FOLIO.</span>
-            </a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#research">Research</a>
+            <a href="#contact">Contact</a>
+        </nav>
 
-            <nav id="navMenu">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#experience">Experience</a>
-                <a href="#research">Research</a>
-                <a href="#contact">Contact</a>
-            </nav>
-
-            <a href="#contact" class="nav-button">
-                Let's Talk <i class="fas fa-arrow-right"></i>
-            </a>
-
-            <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
-                <i class="fas fa-bars"></i>
-            </button>
-
-        </div>
+        <a href="#contact" class="talk-btn">Let's Talk ↗</a>
     </header>
 
-
     <!-- HOME -->
-    <section class="hero" id="home">
-        <div class="container hero-content">
+    <section class="home" id="home">
 
-            <div class="hero-text">
-                <span class="welcome">WELCOME TO MY PORTFOLIO</span>
+        <div class="home-text">
+            <div class="subtitle">WELCOME TO MY CREATIVE PAGE</div>
 
-                <h1>
-                    Hello, I'm<br />
-                    <span> Lisa Sepriyanti </span>
-                </h1>
+            <h1>Hello, I'm<br>
+                <span>Lisa Sepriyanti</span>
+            </h1>
 
-                <h2> Mahasiswa | Pelajar |</h2>
+            <h3>Mahasiswa | Creative Enthusiast | Designer</h3>
 
-                <p>
-                    Saya mahasiswa pecinta teknologi,fokus mendalami Artificial Intelligence,
-                    Machine Learning,Computer Vision,dan penggembangan produk digital.
-                </p>
+            <p>
+                Halo! Saya seorang mahasiswa yang memiliki ketertarikan
+                dalam dunia desain, teknologi, dan kreativitas digital.
+                Saya senang mengeksplorasi ide baru serta menciptakan
+                karya yang menarik, kreatif, dan bermanfaat.
+            </p>
 
-                <div class="hero-buttons">
-                    <a href="#about" class="btn-primary">
-                        Explore My Profile
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
+            <div class="buttons">
+                <a href="#about" class="primary-btn">
+                    My Profile
+                </a>
 
-                    <a href="#contact" class="btn-outline">
-                        Contact Me
-                    </a>
-                </div>
-
-                <div class="social-links">
-                    <a href="#" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-
-                    <a href="#" aria-label="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-
-                    <a href="#" aria-label="Google Scholar">
-                        <i class="fas fa-graduation-cap"></i>
-                    </a>
-
-                    <a href="#" aria-label="Instagram">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="hero-image">
-                <div class="image-bg"></div>
-
-                <img src="assets/images/lisa.jpeg" alt="Fortopolio/assets/images/lisa.jpeg/lisa.jpeg" onerror="
-                          this.style.display = 'none';
-                          this.nextElementSibling.style.display = 'grid';
-                          "/>
-
-                <div class="photo-placeholder">
-                    <i class="fas fa-user"></i>
-                    <span>Ganti dengan foto profil</span>
-                </div>
-
-                <div class="floating-card">
-                    <i class="fas fa-graduation-cap"></i>
-
-                    <div>
-                        <strong>Mahasiswa</strong>
-                        <small>Technology Enthusiast</small>
-                    </div>
-                </div>
-
+                <a href="#contact" class="secondary-btn">
+                    Contact Me
+                </a>
             </div>
         </div>
-    </section>
 
+        <div class="home-image">
+            <!-- GANTI FOTO DI BAWAH DENGAN FOTO KAMU -->
+            <img src="assets/images/profil.jpeg" alt="lisa">
+
+            <div class="profile-label">
+                <b>Mahasiswa</b><br>
+                <p>Universitas Teknologi Mataram</p>
+            </div>
+        </div>
+
+    </section>
 
     <!-- ABOUT -->
-    <section class="section about" id="about">
-        <div class="container">
+    <section class="about" id="about">
 
-            <div class="section-heading">
-                <span>ABOUT ME</span>
+        <div class="section-title">
+            <span>GET TO KNOW ME ON THIS PAGE</span>
+            <h2>About Me</h2>
+        </div>
 
-                <h2>
-                    Discover My <strong>Profile</strong>
-                </h2>
+        <div class="about-content">
+
+            <div class="about-box">
+                <div class="icon">🌷</div>
+                <h3>Creative Mind</h3>
+                <p>Learning, Creating, and Growing</p>
+            </div>
+
+            <div class="about-text">
+                <h3>Halo, saya Lisa!</h3>
 
                 <p>
-                    Mengenal lebih dekat profil, perjalanan, dan bidang
-                    keahlian saya.
+                    Saya adalah seorang mahasiswa yang memiliki minat
+                    besar dalam bidang desain kreatif dan teknologi.
+                    Saya senang membuat desain visual, mempelajari
+                    UI/UX Design, serta mengembangkan kemampuan
+                    dalam pembuatan website.
+                    <br><br>
+                    Bagi saya, desain bukan hanya tentang keindahan,
+                    tetapi juga tentang bagaimana menyampaikan ide
+                    dan memberikan pengalaman yang baik kepada pengguna.
                 </p>
             </div>
 
-            <div class="about-grid">
-
-                <div class="about-info">
-                    <h3>
-                        Profesional dalam bidang teknologi dan pendidikan.
-                    </h3>
-
-                    <p>
-                        Saya memiliki ketertarikan dalam pengembangan ilmu
-                        pengetahuan, penelitian, pendidikan, dan inovasi
-                        teknologi. Fokus saya adalah mengembangkan solusi
-                        berbasis teknologi untuk menjawab berbagai
-                        tantangan di era digital.
-                    </p>
-
-                    <p>
-                        Melalui kegiatan akademik dan penelitian, saya terus
-                        mengembangkan kompetensi dalam bidang Artificial
-                        Intelligence, Data Science, dan Computer Vision.
-                    </p>
-
-                    <a href="#" class="btn-primary">
-                        Download CV
-                        <i class="fas fa-download"></i>
-                    </a>
-                </div>
-
-                <div class="about-details">
-
-                    <div class="detail-item">
-                        <i class="fas fa-user"></i>
-                        <div>
-                            <small>Lisa Sepriyanti</small>
-                            <strong>icaa</strong>
-                        </div>
-                    </div>
-
-                    <div class="detail-item">
-                        <i class="fas fa-briefcase"></i>
-                        <div>
-                            <small>Profesi</small>
-                            <strong>Mahasiswa/Pelajar</strong>
-                        </div>
-                    </div>
-
-                    <div class="detail-item">
-                        <i class="fas fa-graduation-cap"></i>
-                        <div>
-                            <small>Pendidikan</small>
-                            <strong>Teknik Informatika (S1)</strong>
-                        </div>
-                    </div>
-
-                    <div class="detail-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <small>Lokasi</small>
-                            <strong>Indonesia</strong>
-                        </div>
-                    </div>
-
-                    <div class="detail-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <small>Email</small>
-                            <strong>email@Lisa.com</strong>
-                        </div>
-                    </div>
-
-                    <div class="detail-item">
-                        <i class="fas fa-globe"></i>
-                        <div>
-                            <small>Website</small>
-                            <strong>www.lisawebsite.com</strong>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
         </div>
     </section>
-
 
     <!-- SKILLS -->
-    <section class="section skills" id="skills">
-        <div class="container">
+    <section class="skills" id="skills">
 
-            <div class="section-heading">
-                <span>MY EXPERTISE</span>
+        <div class="section-title">
+            <h2>My Skills</h2>
+            <p>Beberapa kemampuan yang sedang saya kembangkan.</p>
+        </div>
 
-                <h2>
-                    Professional <strong>Skills</strong>
-                </h2>
+        <div class="skill-container">
 
-                <p>
-                    Bidang Keahlian Yang Sedang Saya Dalami Dan Terus Saya Kembangkan.
-                </p>
+            <div class="skill-card">
+                <div class="icon">🎨</div>
+                <h3>Graphic Design</h3>
+                <p>Membuat desain visual yang menarik dan kreatif.</p>
             </div>
 
-            <div class="skills-grid">
-
-                <article class="skill-card">
-                    <i class="fas fa-brain"></i>
-                    <h3>Artificial Intelligence</h3>
-                    <p>
-                        Mempelajari Cara Membuat Komputer Yang Cerdas Dan Berguna.
-                    </p>
-                </article>
-
-                <article class="skill-card">
-                    <i class="fas fa-eye"></i>
-                    <h3>Computer Vision</h3>
-                    <p>
-                        Mempelajari Cara Komputer Melihat,Mengenali,Dan Memahami Gambar.
-                    </p>
-                </article>
-
-                <article class="skill-card">
-                    <i class="fas fa-chart-line"></i>
-                    <h3>Data Science</h3>
-                    <p>
-                        Mempelajari Cara Mengumpulkan,Mengolah,Dan Menarik Kesimpulan Dari Data.
-                    </p>
-                </article>
-
-                <article class="skill-card">
-                    <i class="fas fa-code"></i>
-                    <h3>Web Development</h3>
-                    <p>
-                        Pengembangan aplikasi web menggunakan PHP,
-                        HTML, CSS, dan JavaScript.
-                    </p>
-                </article>
-
-                <article class="skill-card">
-                    <i class="fas fa-book-open"></i>
-                    <h3>Academic Research</h3>
-                    <p>
-                        Meneliti Berbagai Topik,Menyusun Laporan Penelitian 
-                        Dan Menggembangkan Ilmu Pengetahuan.
-                    </p>
-                </article>
-
-                <article class="skill-card">
-                    <i class="fas fa-chalkboard-teacher"></i>
-                    <h3>Teaching</h3>
-                    <p>
-                        Menyusun Materi Pembelajaran Dan Menggembangkan Metode Mengajar.
-                    </p>
-                </article>
-
+            <div class="skill-card">
+                <div class="icon">💻</div>
+                <h3>Web Design</h3>
+                <p>Mempelajari desain dan pembuatan website.</p>
             </div>
+
+            <div class="skill-card">
+                <div class="icon">📱</div>
+                <h3>UI/UX Design</h3>
+                <p>Membuat tampilan aplikasi yang nyaman digunakan.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="icon">🖌️</div>
+                <h3>Creative Thinking</h3>
+                <p>Mengembangkan ide dan konsep kreatif.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="icon">📷</div>
+                <h3>Photo Editing</h3>
+                <p>Mengedit foto dan membuat visual lebih menarik.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="icon">✨</div>
+                <h3>Digital Creativity</h3>
+                <p>Mengeksplorasi berbagai karya digital.</p>
+            </div>
+
         </div>
     </section>
-
 
     <!-- EXPERIENCE -->
-    <section class="section experience" id="experience">
-        <div class="container">
+    <section class="experience" id="experience">
 
-            <div class="section-heading">
-                <span>MY JOURNEY</span>
+        <div class="section-title">
+            <h2>Experience</h2>
+            <p>Perjalanan belajar dan pengalaman saya.</p>
+        </div>
 
-                <h2>
-                    Education & <strong>Experience</strong>
-                </h2>
+        <div class="experience-container">
 
+            <div class="experience-card">
+                <h3>🎓 Mahasiswa</h3>
                 <p>
-                    Perjalanan pendidikan dan pengalaman profesional.
+                    Menempuh pendidikan di Universitas Teknologi Mataram
+                    dan terus mengembangkan kemampuan di bidang teknologi.
                 </p>
             </div>
 
-            <div class="timeline">
-
-                <article class="timeline-item">
-                    <span class="timeline-date">2024 - Present</span>
-                    <h3>Teknik Informatika (S1)</h3>
-                    <h4>Universitas Teknologi Mataram</h4>
-                    <p>
-                        Menempuh Pendidikan Sarjana Di Bidang Teknik Informatika
-                        Dengan Minat Utama Pada Kecerdasan Buatan Dan Pengolahan Citra Digital.
-                    </p>
-                </article>
-
-                <article class="timeline-item">
-                    <span class="timeline-date">Present</span>
-                    <h3>Mahasiswa/Pelajar</h3>
-                    <h4>Perguruan Tinggi</h4>
-                    <p>
-                        Berproses Menjadi Pribadi Yang Lebih Berilmu,
-                        Terampil,Dan Siap Berkontribusi Di Masa Depan.
-                    </p>
-                </article>
-
-                <article class="timeline-item">
-                    <span class="timeline-date">Previous Education</span>
-                    <h3>S1 TEKNIK INFORMATIKA</h3>
-                    <h4>Universitas Teknologi Mataram</h4>
-                    <p>
-                        Pendidikan S1 dalam bidang Teknik Informatika.
-                    </p>
-                </article>
-
+            <div class="experience-card">
+                <h3>🎨 Design Exploration</h3>
+                <p>
+                    Mengeksplorasi berbagai konsep desain, warna,
+                    tipografi, dan tata letak untuk menghasilkan
+                    karya visual yang menarik.
+                </p>
             </div>
+
+            <div class="experience-card">
+                <h3>💻 Website Development</h3>
+                <p>
+                    Mempelajari HTML, CSS, dan JavaScript untuk
+                    membuat serta mengembangkan website sederhana.
+                </p>
+            </div>
+
         </div>
     </section>
-
 
     <!-- RESEARCH -->
-    <section class="section research" id="research">
-        <div class="container">
+    <section class="research" id="research">
 
-            <div class="section-heading">
-                <span>MY WORK</span>
-
-                <h2>
-                    Research & <strong>Projects</strong>
-                </h2>
-
-                <p>
-                    Berbagai Penelitian Dan Proyek Penggembangan Yang Saya Jalani
-                    Untuk Memperdalam Ilmu Pengetahuan.
-                </p>
-            </div>
-
-            <div class="research-grid">
-
-                <article class="research-card">
-                    <div class="research-icon">
-                        <i class="fas fa-robot"></i>
-                    </div>
-
-                    <span>ARTIFICIAL INTELLIGENCE</span>
-
-                    <h3>Deep Learning for Computer Vision</h3>
-
-                    <p>
-                        Menggembangkan Model Kecerdasan Buatan 
-                        Yang Mampu Memproses Dan Memahami Isi Citra Digital.
-                    </p>
-
-                    <a href="#">
-                        View Project
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </article>
-
-                <article class="research-card">
-                    <div class="research-icon">
-                        <i class="fas fa-image"></i>
-                    </div>
-
-                    <span>IMAGE SEGMENTATION</span>
-
-                    <h3>MultiResUNet Optimization</h3>
-
-                    <p>
-                        Mencari Kombinasi Terbaik Dari Nilai Pengaturan
-                        Pada Arsitektur MultiResUNet Agar Berjalan Lebih Efektif Dan Akurat.
-                    </p>
-
-                    <a href="#">
-                        View Project
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </article>
-
-                <article class="research-card">
-                    <div class="research-icon">
-                        <i class="fas fa-database"></i>
-                    </div>
-
-                    <span>DATA SCIENCE</span>
-
-                    <h3>Machine Learning Research</h3>
-
-                    <p>
-                        Menggunakan Metode Pembelajaran Mesin Untuk Menganalisis
-                        Data Dan Membangun Sistem Yang Mampu Memberikan Hasil Prediksi.
-                    </p>
-
-                    <a href="#">
-                        View Project
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </article>
-
-            </div>
+        <div class="section-title">
+            <h2>Research & Projects</h2>
+            <p>Ide, pembelajaran, dan karya yang saya kembangkan.</p>
         </div>
-    </section>
 
+        <div class="research-card">
+            <div style="font-size:45px;"></div>
+
+            <h3>Creative Digital Projects</h3>
+
+            <p>
+                Saya tertarik mempelajari perkembangan teknologi,
+                desain antarmuka, kecerdasan buatan, dan inovasi
+                digital. Saya ingin terus mengembangkan ide menjadi
+                sebuah karya yang bermanfaat.
+            </p>
+        </div>
+
+    </section>
 
     <!-- CONTACT -->
-    <section class="section contact" id="contact">
-        <div class="container">
+    <section class="contact" id="contact">
 
-            <div class="contact-box">
-                <span>GET IN TOUCH</span>
+        <div class="section-heading">
+            <h2>Contact Me</h2>
+        </div>
 
-                <h2>Let's Work Together</h2>
+        <div class="contact-box">
 
-                <p>
-                    Siap Bekerja Sama Dalam Penelitian,Proyek Teknologi,
-                    Serta Pertukaran Ide Dan Wawasan Akademik.
-                </p>          
+            <p>
+                Terima kasih sudah mengunjungi portfolio saya!
+                Jangan ragu untuk menghubungi saya jika ingin berdiskusi,
+                berbagi ide, atau berkolaborasi.
+            </p>
 
-                <p>
-                    <i class="fas fa-phone"></i>
-                    <strong>WhatsApp:</strong>
-                    <a href="https://wa.me/+62 817-7519-4773" target="_blank" rel="noopener noreferrer">
-                        +62 817-7519-4773
-                    </a>
-                </p>
-                
-                <p>
-                    <i class="fab fa-instagram"></i>
-                    <strong>Instagram:</strong>
-                    <a href="https://www.instagram.com/lisasprynti/" target="_blank" rel="noopener noreferrer">
-                        @lisasprynti
-                    </a>
-                </p>
-                
-<a href="mailto:email@lisa.com" class="btn-primary">
-    Contact Me
-    <i class="fas fa-paper-plane"></i>
-</a>
-                </div>
-                
-            </div>
+            <!-- INSTAGRAM -->
+            <a href="https://www.instagram.com/lisasprynti/" target="_blank" rel="noopener noreferrer"
+                class="contact-btn instagram-btn">
+                ◎Follow My Instagram ↗
+            </a>
 
         </div>
+
     </section>
 
+    </div>
+
+    </section>
 
     <!-- FOOTER -->
     <footer>
-        <div class="container footer-content">
-
-            <a href="#home" class="logo">
-                PORTO<span>FOLIO.</span>
-            </a>
-
-            <p>
-                © 2026 Personal Portfolio. All Rights Reserved.
-            </p>
-
-            <div class="footer-social">
-                <a href="#">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-
-                <a href="#">
-                    <i class="fab fa-github"></i>
-                </a>
-
-                <a href="#">
-                    <i class="fab fa-instagram"></i>
-                </a>
-            </div>
-
-        </div>
+        <p>© 2026 Lisa Sepriyanti | Creative Portfolio 🌷</p>
     </footer>
-
-    <script src="assets/js/script.js"></script>
 
 </body>
 
